@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio — Profile</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="profile-card" aria-labelledby="profile-name">
+        <div class="avatar-wrap">
+          <!-- Inline SVG avatar (editable) -->
+          <svg
+            class="avatar"
+            viewBox="0 0 120 120"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Profile picture"
+          >
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="#6a11cb" />
+                <stop offset="1" stop-color="#2575fc" />
+              </linearGradient>
+            </defs>
+            <rect rx="20" width="120" height="120" fill="url(#g)" />
+            <g fill="#fff" transform="translate(20,20)">
+              <circle cx="40" cy="30" r="18" opacity="0.95" />
+              <path d="M0 86c4-18 32-18 40-18s36 0 40 18z" fill-opacity="0.9" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="profile-info">
+          <h1 id="profile-name">Attelli Tarun</h1>
+          <p class="bio">
+            Full Stack developer passionate about crafting accessible,
+            responsive interfaces and delightful micro-interactions.
+          </p>
+
+          <div class="skills">
+            <h2>Skills</h2>
+            <ul class="skills-grid">
+              <li class="skill">HTML5</li>
+              <li class="skill">CSS3</li>
+              <li class="skill">JavaScript</li>
+              <li class="skill">React</li>
+              <li class="skill">NodeJS</li>
+              <li class="skill">MySQL</li>
+            </ul>
+          </div>
+
+          <div class="actions">
+            <button id="contactBtn" class="btn primary" aria-haspopup="dialog">
+              Contact
+            </button>
+            <a class="btn ghost" href="mailto:tarun@example.com">Email</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Contact modal -->
+    <div
+      id="contactModal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contactTitle"
+      hidden
+    >
+      <div class="modal-panel">
+        <header class="modal-header">
+          <h3 id="contactTitle">Contact Attelli Tarun</h3>
+          <button id="closeModal" class="modal-close" aria-label="Close">
+            ✕
+          </button>
+        </header>
+
+        <div class="modal-body">
+          <p class="muted">
+            Choose an option to get in touch or copy the details.
+          </p>
+
+          <ul class="contact-list">
+            <li>
+              <strong>Email</strong>
+              <div class="contact-row">
+                <span id="contactEmail">tarun@example.com</span>
+                <button class="btn small" data-copy="email">Copy</button>
+                <a class="btn small ghost" href="mailto:tarun@example.com"
+                  >Open</a
+                >
+              </div>
+            </li>
+
+            <li>
+              <strong>Phone</strong>
+              <div class="contact-row">
+                <span id="contactPhone">+1 (555) 123-4567</span>
+                <button class="btn small" data-copy="phone">Copy</button>
+                <a class="btn small ghost" href="tel:+15551234567">Call</a>
+              </div>
+            </li>
+
+            <li>
+              <strong>Profile</strong>
+              <div class="contact-row">
+                <a
+                  class="btn small"
+                  href="https://github.com/"
+                  target="_blank"
+                  rel="noopener"
+                  >GitHub</a
+                >
+                <a
+                  class="btn small ghost"
+                  href="https://www.linkedin.com/"
+                  target="_blank"
+                  rel="noopener"
+                  >LinkedIn</a
+                >
+              </div>
+            </li>
+          </ul>
+
+          <div class="modal-actions">
+            <button id="downloadVcard" class="btn">Download vCard</button>
+            <button id="closeModal2" class="btn ghost">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
